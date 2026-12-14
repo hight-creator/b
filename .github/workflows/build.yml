@@ -1,0 +1,19 @@
+name: build-apk
+on:
+  push:
+  workflow_dispatch:
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '17'
+      - name: Build APK
+        run: ./build.sh
+      - uses: actions/upload-artifact@v4
+        with:
+          name: bakusai-viewer-apk
+          path: out/bakusai-viewer.apk
