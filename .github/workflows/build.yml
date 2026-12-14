@@ -12,7 +12,7 @@ jobs:
           distribution: temurin
           java-version: '17'
       - name: Build APK
-        run: ./build.sh
+        run: bash build.sh
       - uses: actions/upload-artifact@v4
         with:
           name: bakusai-viewer-apk
